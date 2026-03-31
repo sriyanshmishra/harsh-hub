@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Harsh Mishra | Free Digital Resources Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #050510;
+      --bg2: #0a0a1f;
+      --card: #0f0f2a;
+      --border: #1e1e4a;
+      --accent: #7c3aed;
+      --accent2: #06b6d4;
+      --accent3: #f59e0b;
+      --text: #e2e8f0;
+      --muted: #8892b0;
+      --white: #ffffff;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+    }
+ 
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(5,5,16,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 40px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { font-family: 'Syne', sans-serif; font-size: 1.4rem; color: var(--white); }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; transition: color .3s; }
+    .nav-links a:hover { color: var(--accent2); }
+ 
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 100px 20px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(124,58,237,0.25) 0%, transparent 70%),
+                  radial-gradient(ellipse 50% 40% at 80% 80%, rgba(6,182,212,0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      background: linear-gradient(135deg, rgba(124,58,237,0.2), rgba(6,182,212,0.2));
+      border: 1px solid rgba(124,58,237,0.4);
+      color: var(--accent2);
+      padding: 6px 18px; border-radius: 999px;
+      font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
+      margin-bottom: 28px;
+      animation: fadeDown 0.8s ease;
+    }
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      line-height: 1.1;
+      color: var(--white);
+      animation: fadeDown 1s ease 0.1s both;
+    }
+    .hero h1 .grad {
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      max-width: 580px; margin: 24px auto 0;
+      color: var(--muted); font-size: 1.1rem; line-height: 1.7;
+      animation: fadeDown 1s ease 0.2s both;
+    }
+    .hero-btns {
+      display: flex; gap: 16px; margin-top: 40px; flex-wrap: wrap; justify-content: center;
+      animation: fadeDown 1s ease 0.3s both;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+      color: white; padding: 14px 32px; border-radius: 10px;
+      text-decoration: none; font-weight: 600; font-size: 0.95rem;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 0 30px rgba(124,58,237,0.4);
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 40px rgba(124,58,237,0.6); }
+    .btn-outline {
+      border: 1px solid var(--border); color: var(--text);
+      padding: 14px 32px; border-radius: 10px;
+      text-decoration: none; font-weight: 500; font-size: 0.95rem;
+      transition: border-color .2s, color .2s;
+    }
+    .btn-outline:hover { border-color: var(--accent2); color: var(--accent2); }
+ 
+    /* ── CHANNEL CARD ── */
+    .channel-section {
+      padding: 80px 40px;
+      display: flex; justify-content: center;
+    }
+    .channel-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 48px;
+      max-width: 700px; width: 100%;
+      display: flex; gap: 40px; align-items: center;
+      position: relative; overflow: hidden;
+    }
+    .channel-card::before {
+      content: '';
+      position: absolute; top: -60px; right: -60px;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(124,58,237,0.2), transparent 70%);
+    }
+    .channel-avatar {
+      width: 110px; height: 110px; border-radius: 50%;
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Syne', sans-serif; font-size: 2.5rem; color: white;
+      flex-shrink: 0; overflow: hidden;
+    }
+    .channel-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+    .channel-info h2 { font-family: 'Syne', sans-serif; font-size: 1.8rem; color: var(--white); }
+    .channel-info .handle { color: var(--accent2); font-size: 0.95rem; margin: 6px 0 12px; }
+    .channel-info p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+    .channel-contacts { margin-top: 16px; display: flex; flex-direction: column; gap: 6px; }
+    .channel-contacts span { font-size: 0.85rem; color: var(--muted); }
+    .channel-contacts span strong { color: var(--text); }
+    .yt-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #ff0000; color: white; padding: 10px 22px;
+      border-radius: 8px; text-decoration: none; font-weight: 600;
+      font-size: 0.88rem; margin-top: 18px;
+      transition: transform .2s; width: fit-content;
+    }
+    .yt-btn:hover { transform: scale(1.04); }
+ 
+    /* ── SECTION STYLES ── */
+    section { padding: 80px 40px; }
+    .section-header { text-align: center; margin-bottom: 56px; }
+    .section-header .tag {
+      color: var(--accent2); font-size: 0.78rem;
+      letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px;
+    }
+    .section-header h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem); color: var(--white);
+    }
+    .section-header p { color: var(--muted); margin-top: 12px; font-size: 1rem; }
+ 
+    /* ── GRID CARDS ── */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; max-width: 1200px; margin: 0 auto; }
+    .tool-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 28px;
+      transition: transform .3s, border-color .3s, box-shadow .3s;
+      position: relative; overflow: hidden;
+    }
+    .tool-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 40px rgba(124,58,237,0.2);
+    }
+    .tool-card .icon {
+      font-size: 2.2rem; margin-bottom: 16px;
+      width: 52px; height: 52px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(124,58,237,0.1);
+      border-radius: 12px;
+    }
+    .tool-card h3 { color: var(--white); font-size: 1.1rem; margin-bottom: 8px; }
+    .tool-card p { color: var(--muted); font-size: 0.88rem; line-height: 1.6; }
+    .tool-card .badge {
+      display: inline-block; margin-top: 14px;
+      background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.3);
+      color: #10b981; font-size: 0.75rem; padding: 4px 12px; border-radius: 999px;
+    }
+    .tool-card a { text-decoration: none; color: inherit; display: block; }
+ 
+    /* ── GUIDE SECTION ── */
+    .guide-section { background: var(--bg2); }
+    .guide-card {
+      max-width: 700px; margin: 0 auto;
+      background: var(--card);
+      border: 2px solid var(--accent);
+      border-radius: 24px; padding: 48px; text-align: center;
+      position: relative; overflow: hidden;
+      box-shadow: 0 0 60px rgba(124,58,237,0.25);
+    }
+    .guide-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(124,58,237,0.15), transparent 70%);
+    }
+    .price-wrap { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 28px 0; }
+    .old-price {
+      font-size: 2rem; color: var(--muted);
+      text-decoration: line-through;
+      position: relative;
+    }
+    .new-price {
+      font-family: 'Syne', sans-serif;
+      font-size: 3.5rem; color: #10b981;
+      font-weight: 800;
+    }
+    .free-badge {
+      background: linear-gradient(135deg, #10b981, #06b6d4);
+      color: white; font-size: 0.8rem; font-weight: 700;
+      padding: 6px 14px; border-radius: 999px;
+      letter-spacing: 1px; text-transform: uppercase;
+    }
+    .guide-features { text-align: left; margin: 28px 0; display: flex; flex-direction: column; gap: 12px; }
+    .guide-features li {
+      list-style: none; display: flex; align-items: center; gap: 12px;
+      color: var(--text); font-size: 0.95rem;
+    }
+    .guide-features li::before { content: '✓'; color: #10b981; font-weight: 700; font-size: 1rem; }
+    .guide-card .guide-title { font-family: 'Syne', sans-serif; font-size: 2rem; color: var(--white); }
+    .guide-card .guide-sub { color: var(--muted); margin-top: 8px; }
+ 
+    /* ── MAP SECTION ── */
+    .map-section { padding: 80px 40px; }
+    .map-wrap {
+      max-width: 900px; margin: 0 auto;
+      border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 0 40px rgba(124,58,237,0.15);
+    }
+    .map-wrap iframe { display: block; width: 100%; height: 420px; border: none; filter: invert(90%) hue-rotate(180deg); }
+ 
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 40px; text-align: center;
+    }
+    footer p { color: var(--muted); font-size: 0.88rem; }
+    footer .footer-brand { font-family: 'Syne', sans-serif; color: var(--white); font-size: 1.3rem; margin-bottom: 12px; }
+    footer .footer-brand span { color: var(--accent); }
+    .social-links { display: flex; justify-content: center; gap: 20px; margin: 20px 0; }
+    .social-links a {
+      color: var(--muted); text-decoration: none; font-size: 0.88rem;
+      padding: 8px 16px; border: 1px solid var(--border); border-radius: 8px;
+      transition: all .2s;
+    }
+    .social-links a:hover { border-color: var(--accent); color: var(--accent); }
+ 
+    /* ── ANIMATIONS ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+ 
+    @media(max-width: 768px) {
+      nav { padding: 14px 20px; }
+      .nav-links { display: none; }
+      .channel-card { flex-direction: column; text-align: center; padding: 32px 24px; gap: 24px; }
+      .yt-btn { margin: 18px auto 0; }
+      section { padding: 60px 20px; }
+    }
+  </style>
+</head>
+<body>
+ 
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Harsh<span>Hub</span></div>
+  <div class="nav-links">
+    <a href="#channel">Channel</a>
+    <a href="#ai-tools">AI Tools</a>
+    <a href="#websites">Websites</a>
+    <a href="#coding">Coding</a>
+    <a href="#courses">Courses</a>
+    <a href="#guide">Free Guide</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+ 
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🚀 100% Free Resources</div>
+  <h1>Apni <span class="grad">Digital Journey</span><br/>Yahan Se Shuru Karo</h1>
+  <p>AI Tools, Free Coding Sites, YouTube Channels, Free Courses — sab kuch ek jagah. Bilkul FREE.</p>
+  <div class="hero-btns">
+    <a href="#guide" class="btn-primary">Free Guide Dekho</a>
+    <a href="#ai-tools" class="btn-outline">Tools Explore Karo</a>
+  </div>
+</div>
+ 
+<!-- CHANNEL SECTION -->
+<div class="channel-section" id="channel">
+  <div class="channel-card">
+    <div class="channel-avatar">
+      <img src="https://yt3.googleusercontent.com/ytc/AIdro_mHarshMishra127placeholder" 
+           onerror="this.style.display='none'; this.parentElement.textContent='HM';" alt="Harsh Mishra"/>
+    </div>
+    <div class="channel-info">
+      <h2>Harsh Mishra</h2>
+      <div class="handle">@harsh_mishra127</div>
+      <p>Free digital resources, AI tools ki jankaari, aur tech tips share karta hoon. Subscribe karo aur apni skills badhao!</p>
+      <div class="channel-contacts">
+        <span>📧 <strong>sriyanshmishra9461@gmail.com</strong></span>
+        <span>📞 <strong>+91 9210653979</strong></span>
+      </div>
+      <a href="https://www.instagram.com/harsh_mishra127" target="_blank" class="yt-btn" style="background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);">
+        📸 Instagram Follow Karo
+      </a>
+    </div>
+  </div>
+</div>
+ 
+<!-- AI TOOLS -->
+<section id="ai-tools">
+  <div class="section-header">
+    <div class="tag">✦ Bilkul Free</div>
+    <h2>Best Free AI Tools</h2>
+    <p>Ye tools tumhari productivity 10x kar denge — sab free hain!</p>
+  </div>
+  <div class="grid">
+    <div class="tool-card"><a href="https://claude.ai" target="_blank">
+      <div class="icon">🤖</div>
+      <h3>Claude.ai</h3>
+      <p>Anthropic ka powerful AI assistant. Writing, coding, analysis — sab kuch karo free mein.</p>
+      <span class="badge">✓ Free Plan Available</span>
+    </a></div>
+    <div class="tool-card"><a href="https://chatgpt.com" target="_blank">
+      <div class="icon">💬</div>
+      <h3>ChatGPT</h3>
+      <p>OpenAI ka famous AI chatbot. Questions, essays, code — har kaam ke liye best.</p>
+      <span class="badge">✓ Free Plan Available</span>
+    </a></div>
+    <div class="tool-card"><a href="https://gemini.google.com" target="_blank">
+      <div class="icon">♊</div>
+      <h3>Google Gemini</h3>
+      <p>Google ka AI — real-time search ke saath. Images aur text dono handle karta hai.</p>
+      <span class="badge">✓ Free</span>
+    </a></div>
+    <div class="tool-card"><a href="https://copilot.microsoft.com" target="_blank">
+      <div class="icon">🪟</div>
+      <h3>Microsoft Copilot</h3>
+      <p>Bing + GPT-4 ka combination. Image creation bhi free mein karo.</p>
+      <span class="badge">✓ Free</span>
+    </a></div>
+    <div class="tool-card"><a href="https://www.perplexity.ai" target="_blank">
+      <div class="icon">🔍</div>
+      <h3>Perplexity AI</h3>
+      <p>AI-powered search engine. Sources ke saath accurate answers milte hain.</p>
+      <span class="badge">✓ Free Plan Available</span>
+    </a></div>
+    <div class="tool-card"><a href="https://huggingface.co/chat" target="_blank">
+      <div class="icon">🤗</div>
+      <h3>HuggingChat</h3>
+      <p>Open-source AI models ka collection. Multiple AI models free mein try karo.</p>
+      <span class="badge">✓ Free</span>
+    </a></div>
+  </div>
+</section>
+ 
+<!-- FREE IMAGE CREATOR -->
+<section id="image-tools" style="background: var(--bg2);">
+  <div class="section-header">
+    <div class="tag">✦ AI Image Creation</div>
+    <h2>Free AI Image Creator</h2>
+    <p>Apni imagination ko real karo — in tools se images banao bilkul free!</p>
+  </div>
+  <div class="grid">
+    <div class="tool-card"><a href="https://www.bing.com/images/create" target="_blank">
+      <div class="icon">🎨</div>
+      <h3>Bing Image Creator</h3>
+      <p>DALL-E powered free image generator. Text se amazing images banao.</p>
+      <span class="badge">✓ Free</span>
+    </a></div>
+    <div class="tool-card"><a href="https://ideogram.ai" target="_blank">
+      <div class="icon">🖼️</div>
+      <h3>Ideogram AI</h3>
+      <p>Text ke saath images create karo. Typography bhi accurately generate karta hai.</p>
+      <span class="badge">✓ Free Plan</span>
+    </a></div>
+    <div class="tool-card"><a href="https://www.canva.com/ai-image-generator/" target="_blank">
+      <div class="icon">🖌️</div>
+      <h3>Canva AI</h3>
+      <p>Canva ka free AI image generator. Design ke saath directly use karo.</p>
+      <span class="badge">✓ Free Plan</span>
+    </a></div>
+    <div class="tool-card"><a href="https://playgroundai.com" target="_blank">
+      <div class="icon">🏟️</div>
+      <h3>Playground AI</h3>
+      <p>High quality AI images free mein. Multiple styles available hain.</p>
+      <span class="badge">✓ Free Plan</span>
+    </a></div>
+  </div>
+</section>
+ 
+<!-- FREE WEBSITES TO CREATE WEBSITES -->
+<section id="websites">
+  <div class="section-header">
+    <div class="tag">✦ Website Builders</div>
+    <h2>Free Website Banane Ki Sites</h2>
+    <p>Bina coding ke apni website banao — bilkul free!</p>
+  </div>
+  <div class="grid">
+    <div class="tool-card"><a href="https://framer.com" target="_blank">
+      <div class="icon">⚡</div>
+      <h3>Framer</h3>
+      <p>AI-powered website builder. Professional websites minutes mein bana sakte ho.</p>
+      <span class="badge">✓ Free Plan</span>
+    </a></div>
+    <div class="tool-card"><a href="https://webflow.com" target="_blank">
+      <div class="icon">🌊</div>
+      <h3>Webflow</h3>
+      <p>No-code powerful website builder. Design freedom bahut zyada hai.</p>
+      <span class="badge">✓ Free Plan</span>
+    </a></div>
+    <div class="tool-card"><a href="https://sites.google.com" target="_blank">
+      <div class="icon">🔵</div>
+      <h3>Google Sites</h3>
+      <p>Google ka free website builder. Simple aur fast. Gmail account se kaam karo.</p>
+      <span class="badge">✓ 100% Free</span>
+    </a></div>
+    <div class="tool-card"><a href="https://wordpress.com" target="_blank">
+      <div class="icon">📝</div>
+      <h3>WordPress.com</h3>
+      <p>World ka #1 website platform. Blog ya business site dono bana sakte ho.</p>
+      <span class="badge">✓ Free Plan</span>
+    </a></div>
+    <div class="tool-card"><a href="https://www.wix.com" target="_blank">
+      <div class="icon">✨</div>
+      <h3>Wix</h3>
+      <p>Drag & drop website builder. 900+ templates free mein available hain.</p>
+      <span class="badge">✓ Free Plan</span>
+    </a></div>
+    <div class="tool-card"><a href="https://tiiny.host" target="_blank">
+      <div class="icon">🌐</div>
+      <h3>Tiiny Host</h3>
+      <p>HTML files ko seconds mein deploy karo. Simple aur fast hosting.</p>
+      <span class="badge">✓ Free</span>
+    </a></div>
+  </div>
+</section>
+ 
+<!-- FREE CODING KNOWLEDGE -->
+<section id="coding" style="background: var(--bg2);">
+  <div class="section-header">
+    <div class="tag">✦ Coding Seekho</div>
+    <h2>Free Coding Websites</h2>
+    <p>Coding seekhne ke liye best free platforms — beginners se advanced tak.</p>
+  </div>
+  <div class="grid">
+    <div class="tool-card"><a href="https://www.freecodecamp.org" target="_blank">
+      <div class="icon">🔥</div>
+      <h3>freeCodeCamp</h3>
+      <p>Complete web development curriculum free mein. Certificate bhi milti hai!</p>
+      <span class="badge">✓ 100% Free</span>
+    </a></div>
+    <div class="tool-card"><a href="https://www.theodinproject.com" target="_blank">
+      <div class="icon">⚔️</div>
+      <h3>The Odin Project</h3>
+      <p>Full stack developer banne ka best free course. Hands-on projects ke saath.</p>
+      <span class="badge">✓ 100% Free</span>
+    </a></div>
+    <div class="tool-card"><a href="https://www.w3schools.com" target="_blank">
+      <div class="icon">📚</div>
+      <h3>W3Schools</h3>
+      <p>HTML, CSS, JS, Python — sabki reference guide. Beginners ke liye perfect.</p>
+      <span class="badge">✓ Free</span>
+    </a></div>
+    <div class="tool-card"><a href="https://cs50.harvard.edu" target="_blank">
+      <div class="icon">🎓</div>
+      <h3>CS50 (Harvard)</h3>
+      <p>Harvard University ka free computer science course. World class education free mein!</p>
+      <span class="badge">✓ Free Certificate</span>
+    </a></div>
+    <div class="tool-card"><a href="https://www.sololearn.com" target="_blank">
+      <div class="icon">📱</div>
+      <h3>SoloLearn</h3>
+      <p>Mobile se coding seekho. Python, Java, C++, JS — sab available hai.</p>
+      <span class="badge">✓ Free Plan</span>
+    </a></div>
+    <div class="tool-card"><a href="https://replit.com" target="_blank">
+      <div class="icon">💻</div>
+      <h3>Replit</h3>
+      <p>Browser mein code karo. No setup needed. 50+ languages support karta hai.</p>
+      <span class="badge">✓ Free Plan</span>
+    </a></div>
+  </div>
+</section>
+ 
+<!-- YOUTUBE CHANNELS -->
+<section id="courses">
+  <div class="section-header">
+    <div class="tag">✦ YouTube Pe Seekho</div>
+    <h2>Best Free YouTube Channels</h2>
+    <p>Ye channels tumhari tech & coding journey ko rocket laga denge!</p>
+  </div>
+  <div class="grid">
+    <div class="tool-card"><a href="https://www.instagram.com/harsh_mishra127" target="_blank">
+      <div class="icon">⭐</div>
+      <h3>Harsh Mishra (mera Instagram!)</h3>
+      <p>Free digital resources, AI tools guide, aur tech tips Hindi mein. Follow zaroor karo!</p>
+      <span class="badge">✓ Free</span>
+    </a></div>
+    <div class="tool-card"><a href="https://www.youtube.com/@freecodecamp" target="_blank">
+      <div class="icon">🔥</div>
+      <h3>freeCodeCamp.org</h3>
+      <p>Full length free courses. Web dev, Python, ML — sab kuch ek channel pe.</p>
+      <span class="badge">✓ Free</span>
+    </a></div>
+    <div class="tool-card"><a href="https://www.youtube.com/@TraversyMedia" target="_blank">
+      <div class="icon">🎯</div>
+      <h3>Traversy Media</h3>
+      <p>Practical web development tutorials. Brad Traversy ke saath coding seekho.</p>
+      <span class="badge">✓ Free</span>
+    </a></div>
+    <div class="tool-card"><a href="https://www.youtube.com/@Fireship" target="_blank">
+      <div class="icon">⚡</div>
+      <h3>Fireship</h3>
+      <p>100 seconds mein concepts samjho. Fast-paced, highly informative videos.</p>
+      <span class="badge">✓ Free</span>
+    </a></div>
+    <div class="tool-card"><a href="https://www.youtube.com/@CodeWithHarry" target="_blank">
+      <div class="icon">🇮🇳</div>
+      <h3>Code With Harry</h3>
+      <p>Hindi mein coding seekhne ka best channel. Beginners ke liye perfect!</p>
+      <span class="badge">✓ Free</span>
+    </a></div>
+    <div class="tool-card"><a href="https://www.youtube.com/@TechWithTim" target="_blank">
+      <div class="icon">🐍</div>
+      <h3>Tech With Tim</h3>
+      <p>Python, AI, ML ke amazing tutorials. Projects banate hue seekho.</p>
+      <span class="badge">✓ Free</span>
+    </a></div>
+  </div>
+</section>
+ 
+<!-- FREE COURSES PLATFORMS -->
+<section style="background: var(--bg2);">
+  <div class="section-header">
+    <div class="tag">✦ Free Courses</div>
+    <h2>Free Online Courses Platforms</h2>
+    <p>World ke best universities ke courses — bilkul free mein!</p>
+  </div>
+  <div class="grid">
+    <div class="tool-card"><a href="https://www.coursera.org" target="_blank">
+      <div class="icon">🎓</div>
+      <h3>Coursera</h3>
+      <p>Google, Meta, IBM ke free courses. Financial aid se certificate bhi lo.</p>
+      <span class="badge">✓ Audit Free</span>
+    </a></div>
+    <div class="tool-card"><a href="https://www.edx.org" target="_blank">
+      <div class="icon">📜</div>
+      <h3>edX</h3>
+      <p>Harvard, MIT ke courses free mein. Audit karke sab kuch seekho.</p>
+      <span class="badge">✓ Audit Free</span>
+    </a></div>
+    <div class="tool-card"><a href="https://www.khanacademy.org" target="_blank">
+      <div class="icon">🌟</div>
+      <h3>Khan Academy</h3>
+      <p>Math, Science, Coding, Economics — sabse complete free platform.</p>
+      <span class="badge">✓ 100% Free</span>
+    </a></div>
+    <div class="tool-card"><a href="https://grow.google/intl/en_in/" target="_blank">
+      <div class="icon">🔵</div>
+      <h3>Google Skill Boost</h3>
+      <p>Google ke official free courses. Cloud, AI, Digital Marketing sab milega.</p>
+      <span class="badge">✓ Free Courses</span>
+    </a></div>
+  </div>
+</section>
+ 
+<!-- FREE GUIDE -->
+<section class="guide-section" id="guide">
+  <div class="section-header">
+    <div class="tag">✦ Exclusive Guide</div>
+    <h2>Hamari Free Digital Guide</h2>
+    <p>Sab kuch ek PDF mein — download karo aur rakh lo!</p>
+  </div>
+  <div class="guide-card">
+    <div class="guide-title">🚀 Complete Free Resources Guide</div>
+    <div class="guide-sub">Sabse best free AI tools, websites, aur courses ka complete listicle</div>
+    <div class="price-wrap">
+      <span class="old-price">₹100</span>
+      <span class="new-price">₹0</span>
+      <span class="free-badge">FREE!</span>
+    </div>
+    <ul class="guide-features">
+      <li>50+ Best Free AI Tools ki complete list</li>
+      <li>Top Free Website Builders ka comparison</li>
+      <li>Free Coding Roadmap (Beginner se Expert)</li>
+      <li>Best YouTube Channels aur Creators</li>
+      <li>Free Certification Courses ki list</li>
+      <li>Free Image Creator Tools guide</li>
+      <li>Bonus: Hidden gems jo koi nahi batata!</li>
+    </ul>
+    <button onclick="downloadGuide()" class="btn-primary" style="display:inline-block; margin-top: 8px; border:none; cursor:pointer;">
+      📥 Guide Download Karo — FREE
+    </button>
+    <p style="color: var(--muted); font-size: 0.8rem; margin-top: 16px;">
+      *Click karo — PDF turant download hogi, bilkul free!
+    </p>
+    <script>
+    function downloadGuide() {
+      const b64 = "JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNCAwIFIKPj4KZW5kb2JqCjIgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YxIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKMyAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMiAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjQgMCBvYmoKPDwKL0Jhc2VGb250IC9aYXBmRGluZ2JhdHMgL05hbWUgL0YzIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNSAwIG9iago8PAovQ29udGVudHMgMTIgMCBSIC9NZWRpYUJveCBbIDAgMCA1OTUuMjc1NiA4NDEuODg5OCBdIC9QYXJlbnQgMTEgMCBSIC9SZXNvdXJjZXMgPDwKL0V4dEdTdGF0ZSA8PAovZ1JMczAgPDwKL0NBIDAKPj4KPj4gL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0NvbnRlbnRzIDEzIDAgUiAvTWVkaWFCb3ggWyAwIDAgNTk1LjI3NTYgODQxLjg4OTggXSAvUGFyZW50IDExIDAgUiAvUmVzb3VyY2VzIDw8Ci9FeHRHU3RhdGUgPDwKL2dSTHMwIDw8Ci9DQSAwCj4+Cj4+IC9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago3IDAgb2JqCjw8Ci9Db250ZW50cyAxNCAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCAxMSAwIFIgL1Jlc291cmNlcyA8PAovRXh0R1N0YXRlIDw8Ci9nUkxzMCA8PAovQ0EgMAo+Pgo+PiAvRm9udCAxIDAgUiAvUHJvY1NldCBbIC9QREYgL1RleHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUkgXQo+PiAvUm90YXRlIDAgL1RyYW5zIDw8Cgo+PiAKICAvVHlwZSAvUGFnZQo+PgplbmRvYmoKOCAwIG9iago8PAovQ29udGVudHMgMTUgMCBSIC9NZWRpYUJveCBbIDAgMCA1OTUuMjc1NiA4NDEuODg5OCBdIC9QYXJlbnQgMTEgMCBSIC9SZXNvdXJjZXMgPDwKL0V4dEdTdGF0ZSA8PAovZ1JMczAgPDwKL0NBIDAKPj4KPj4gL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjkgMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyAxMSAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjEwIDAgb2JqCjw8Ci9BdXRob3IgKFwoYW5vbnltb3VzXCkpIC9DcmVhdGlvbkRhdGUgKEQ6MjAyNjAzMzEwNTQzMTUrMDAnMDAnKSAvQ3JlYXRvciAoXCh1bnNwZWNpZmllZFwpKSAvS2V5d29yZHMgKCkgL01vZERhdGUgKEQ6MjAyNjAzMzEwNTQzMTUrMDAnMDAnKSAvUHJvZHVjZXIgKFJlcG9ydExhYiBQREYgTGlicmFyeSAtIFwob3BlbnNvdXJjZVwpKSAKICAvU3ViamVjdCAoXCh1bnNwZWNpZmllZFwpKSAvVGl0bGUgKFwoYW5vbnltb3VzXCkpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKMTEgMCBvYmoKPDwKL0NvdW50IDQgL0tpZHMgWyA1IDAgUiA2IDAgUiA3IDAgUiA4IDAgUiBdIC9UeXBlIC9QYWdlcwo+PgplbmRvYmoKMTIgMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggMjIyNwo+PgpzdHJlYW0KR2IhU209YDwlYSY6VzY3UXAoWGxQQSVpc0dlTSg+SSdqSFFmRS1YKyE9Rl1mO2JWSGI0UTw9J083MkgrUFtuJ1tsMytBIlBLUjgiYmcmL2YyX2tPPTU/LltVQHQ5YVRdSzJyVSkzIiE2JDZpbCIlOzJIUGs1aFxkUk1OLzVrIy9HUmNFU3BYbik2KVhcQkNmU20/S0dBPXRYQCUrTW1mPiIyXmJNRUVpYSczNjNCIzRXYk1lOkwpPigyNy1KbywxSFtsKDFWQ1giMnFSNy45byxEJS1oJGgqamUnPi1ST2RdXXJAY0VScEI7LWhtPXRxOTFCUlNcaWReO11uRWpyXCFLJW9uMVZHR0g8RUgxLmg7L2JrIyNhTlVIQXFJP0JTKmJCPEpLJmxRR288TSJrXV4udVpbLmtXJyVmRz1CZDZqJSFoYCl1YjopJjUkZTRmWypyLVY9YCI5Oj5cIyhNKXUrKC4iWVlkQEokMDIkXWc5Yj8jUl5JMlhham1DJzhCXzBRJlZMKTs5aFZbUEk2JiRTNUFkJGUyUVsvNmdpLm0qKFxOMWMqYClfWlxyQlRsdDs4ZGttWGJaQjAkczhJNz0yOldwdEszRiVnLTcoLS0kSSZVYnRBWl1lImRxVnNGQmAzS1ttMSxIMTtxVCRvN0I+VkEnb15RdGIyRlNRRD41Nm9IJiwoYlBbUUQyPW9JdExTVjBRN1tsQDtOcShqVG1qXUtDYWU0VUctXVdJNkBNP2hDO2hCJFo2aE0qN1kidTMnZU1HK1wyKC4tVihwY05kWlE5Z20naUpmKD1VI2QqSzgpYGZDcyhNXy5pPFVaJz9TVHVHVkphZVxDZ28wLVE4Lm4lJU07Q25fZko/UWNYXGU2T2c1dHNgMzo4dUJiVTxQQixDQSdmSzhaJ1luY0pGO10mbVopaVAnR1Y/LlRDLTxlPGwkKyVpZlg5KXFLOlBRNiEnXS8qKERHaUw7OWhuTTxVVmg0X0gzSUItXEQqUERtT1grM0NnZENFb2VkMy1FUy0vcCVcNU1mSE00JWU5dDlOQTReQUlVXkgiQ1FWOkIzdWFfRi5nPU0yZEhRbjdfIz5iLk42PnRnUi43SGg7UTJhIi9GZ2BVPkw+JERHPG06dVdwIXRLTHJFbHBaV1B1QkFgIWxaX1UtbXJTbD07Oio0ZXUoayVqTDhwQmJxS0llTmpWJV8pU0JBRj1YUyZ0Uy4wYldJamk7Vj82PHBBSSsoc2BOVi8uXDFoalFlR244cF42UjZLaiZKSDhzYHVEYlA1LC5RZ1EwZHFHJXBkKiNNOUxsLTQjUTkqRUxSXVhbMjszby5QTDpfcGhlXigyQC9Ua1diZyxtUXEjSyZZP11bUDRbPERTNk5nbWNoaGlGcU5jSURkbT9PRkUlQkYlWlw4Tm1DVygpLEcqTHJlKlpgMzxdZiFcUj1kOk1lMTIiSmVHLFtTIjNVaFhPaEhVXzUkN0JNVHBcMkJjNz4yRjZzOVhBZ1ZxWENzIVpoLlI5R0BkUmhyUSRaRm1eJy41PjRpTVU/KmRpcThmYDI2KFg7UCpMWU5pZFNUOUVkTCdjUDNbLT9xQlxsYEdhYm1MQ21daVhDMDU8UnEvaTZuP3BhdUEzSD9GIVRSLTs7OjxJbStMQFdFMz87KXNzbSxpSUxjNy01MiU5OzdjQVlbKjY/Vi0sc1hiaS1nSVAob0JuKCZuSVNcbz1UXF5AP1ZGaGFAbCYvMDhANGY3LF9DUkxUNDtQN2ZsQEUmO0tIKzpnS2wySjpXMW5qIlQuJzttKDZrVWhaJEonXU82VygvckV0PzhPNE09QCtYUmJiI0xiYWZibFxKPy48MTNjXUZ0b1BeSl1iUitqbSRUSChoLEcjTz0qU2ZhMm5AVDUvL0J1WVUhZj89ck43KTFJU0FQQU1VMWo8MF5kb05AbD1pQFU4VklIRkxtU011KGYvJSVdc1RpPUA4cW9MIUdeMGA2IiVQdVZRaT9MbXBxMCRmQFI2b1VHSGlCPlooRyU8TVpbaFkhWzUtN2dtQkBmbihKZz47cHR0X0sqc1FWSGwoTXJBKnVLZERBJ2Rob24lMlUmPmkjZSEtUUg/dW9IVEJVOnQhVVs4Km1MUTxvUV9sRWA7I3FqNDEnNEQiNVtgIk91P2A+LDAmMmNtNz0vZGUtVj1abCE3TSJeaG9rVG8qRGFGMzlrdTFWP0Nta2w9b09pLEI5ZCcsMzo4dGFANC9jaVtEOVhiM19RMlZXM11BMiZRXXVmKEphL2w7NWBYLWc5LlxPaEVdTEJGOCRRV0FHNzxTQWMnWyQkZzBeVCpyQzNlX15fW248Ll1RNU5oMUpSMDVURWkyYytpcGo9Y0wiZGxGKVY7cT5BcywjK0dlVVxyPGZaQlVJJyEibEolXTFzSl5ackQtR2U6VTsnRylpQkY8b1FYPk47YFRoOT9nSDk0JT91M3JWUjwsNzMoLlBXcD9jJCYyMHFaK285YF5iYk8nbjhUOCZFPzNQTjNLU2o/OlNGQ0dUYilNKFJtVkEtITk9WUA9TCZwc1gsSUooR3Ngbjljczg2ZUBlKlA3Y10xcnVtb2ZNTHI3IzlwJSloYzA6Jmo5V2tUVk5kS0NrS2pxPEJcaWVpQSUqK1VyX0AhP0NJZHVgV2RqOls/YkBhMkEhSmxlQV0/JDpoQj9KaGJgWEttbzEla05PPEItLDNZZGZoMCI0Z1hUOEFXZmNMVy9POTIqST5LWzhVQlxkWDM/SG5OKzJVP1FMcFs/TjNxanEvcHBtdSV1T1dgXG0zYzpxWyJIbV50YCVcaGM+Zmo7VXRAO09naF1JOTRgT2EqakRtLyteb001Z0xOOTguajNpaF5DPlVwJGpxXUcqSGsnPGJHcjl1Tyhtbi9DOlQlPXJrRkYiUXEhSUZQbmgpIkRBQDlubChwT21tXiJyR1FNbyJecGdBXCs4Om9+PmVuZHN0cmVhbQplbmRvYmoKMTMgMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggMTAzNAo+PgpzdHJlYW0KR2IhI1pEL1wsXiZIOXRZMywuWnIzbjpYLz0kRWVQa1ZkUV49IUk9RDhYdG1uTS0wbWloNjVfaCQlWXJHKTY5Y2hecSYqSG1kV0cocVxXMC0xQWAuMCErdW42JU4tcjE7JHRNbi9qdSZxMSRcYCRaJClxaE07clhlKl41N2tjWXNmcipmWGBzUVM5KF8tKSRMbCR0Pkp0SF9tOTRKL18+RUgmLCdZWFVMNEQkR3M1b0xfZzMuMigzRFomc21bazUuVjswKiFJImMzSk9oYCxnNTgiMDEqPytgIzJrKEkuWkplUSEjIjBcKz11VlhAYmcqZ25QVycjOyk5O21GKGZfS2p0PyxLWyJQKlouaGpPJF9bWiJKSl1ARENWal48cVNQbz5aP2NjJy9PW1ZgbmlNPSNMKC5ldTkwQzdCISRmPENHNiNRJzpjQGViMys+KUEpSUVtV2pxNC5FZiVHaSktV0BeP1B0WVIvYSlzUzAwVjdHV09WTkdKOHVKdHRGJ1QrVlZRNCRkbDUrXys3aU1lbCwqIylAMXRiSVFDWkBbWWNORGMkZGRtJ0lsbFlgWWJKOGRzLlEoMSRMWCpLYUdIQV1BNiUnU047U25cM2plSTQ1bE9iMV9yYUcqSWFEbjZQQExyK28nQnR1TU0wMSNZLltBPDA4dHBCMGs/Lyo/L2lxQWAuUFtAOzNnIm1LTWFZP0tqSCIpX0BmKVQuMS01W1JudDM+I2NvVCZZKzBCSjNEO1o5L0IyWVciR1VLUXEucFlWaTB1YGxyPzlwKCspMWRdNGpIcj9AJ0JgLEghcDxScScuN20vOGVqaFtPZDBPPl1sSm9lMm5EVmEuUWdIc1hHYSEpNEosJSo9PSRHMTJsbysjVkZvJzE+bm1MZlBnODJuVFE1MF0sLmdTbDQiZXBXSWQyMUQuKTI5UUhZJjovJWhMMmlbMG1XOTVSWStbbmtIWEdpcj9OMWNwK14lIyZiWmFvUTY/VCIlcUlnOUdVKTxdTl0yQVIxI25ANy9YdEsxOlImSGJEKl9QKlAwTDhMYDAtXlFoVHVAZjxfQ0ZRZFllXV4za2dQPzooKTI8OF5PM00mIz4zQmVUPE46NmlQMzo5RjVHbGEzJyZjK005b1xTPkdNVC5QSClpOiIqRShebVMrSzxGPDFVb2xAKUxwNCpAK0VQSG5AYXBiUDdeYWdkZjZia1ozazNZQWRUIUtCZDFpW1dbV1klTFZxTGBTOWQtUHI4OFQ1cFIpRXReSyE1OkdeIVFPczguXk5RJVZDQWtaYilNXURsX29DVU0wKFRbWzVSR2YxaykmRCFNYltEdV4xTFklb1AnQ01xUlYvYSsqWFohIiZlbS06ODwjOUNMdV5Bfj5lbmRzdHJlYW0KZW5kb2JqCjE0IDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDE5ODQKPj4Kc3RyZWFtCkdiIi8oRC9cL2UmSDsqKUVWbiorRCxYSDE/TiJfOFldTT5SMjYuMHMhdCNJRGApcylpYVgqYnRmcnM6cVAlRWFvTlowcmEwSmwnPmR1bnNSSFsnYlw2UDQ7LVFlOz0wJVdGN1Vbak06YUt1a1ZQaHNrLHEjLzxuOz9PKkM/MTVIcDpINkl0am9VUnJNJC9VSDhjJ0pHT0plSl9MVSZkNllMRUFXVFpOOD9DM1xyYShOWz8wOWQkVUsvMGxWKiszLz9OTCd1XlM2cGYqMC9sXic9JCFnP14qcUIsTEVuZlhfPGc4PkwsQEYnS0A7YShpdTwsPSRFLiVYRCI4P2ohR3A4L2ktYUU8KDdUP0BESylHbHFuNkpOVkYtXSJNRCVVPllQRydsbzFxcEMyO2M2RktiTWNXXmA/TFQvUEEnOGtFMzYiJWssNzJhcUJPWUIpMF85SVJoakJQY0U7PTgsZzhVUSxnIzBKI3EiLj5Gbkg5YExjL1RFbV4oWGVVTV84XURbKmNTKmtbSk4sMSE6QUtVTTstOmdfUyxMMUkkRVtUUmkvc0wtcTo5X2BSIU9rUUhsNiFebFBrOW1ZQ09FTEFJKlk7Z3BpO2I2XiFRZlRGUyJVOnUtOGdMZ0dGImhKdGM6LVxDU044YW1XWTFYQkA8Z3JsJzlFVClNNFpeJio1cCMoKHQtTEdMIkVtVT06am8xOVU/P0tYZ2BLTF1ma29eX1pTNCddUU1VJipvLlc/PHBFazxXI211VSRHc2oiMXMlXylgIltgQzxJVmJRWz10JSkhSHFANiQrYVRmSGpMVGowUCpcaEBFcjknRmssRThQZFNxZUwiTD1GOEcvSVhKNDhNKkcuKUFlM0ZRT04mRWA4JVVOUE9UUEg2PXNxRHM8ZCw2VSpGa0k4UnNsayMydGokV1RsSio1RWBMLWJpNUJgc2whazVvR0AtIS5gTTM2Wi0icCgwOD9GZzlqc19qbD5uZixQQFU5OCUlQztXckRtbWdHakExWzZcMypLTDo9NTMhUF09JW9IXz9Ucjo8TE9fNk86JWtyTlA6dTIuUD1kND5fVU4wMT5hLmpYKkVuOzE9cCVROVhGVUVibVleKiUuYkhicj9kLDBFWD5kOFdfIzhgP2BoYjY0MylkZW5NNlZYIiNjZ2ZfKCJnWDkhUUInamMxc0lQU01uX0hqayg8Y20hSl1iQTcoLEIxQV8ndCQ+SVNzYGZxXDg/SyFvMkNqbClpMj1oWiw1NE89QD5JOjxhIUhiLVtEXTNdOyxfRWtSMWFSa05yKkNSSDxQPHA3bzk/LV81MGlJKCpkbXJpYyI6NDVYciEhbzxUXjA5NixwaSQ6JFBsU29gPiosJGxoVHFEK0RxbkJiUzlYbWtNOT9jKkMiJWEqakNsTChfTiI8OTNmImkyQVllS1k7WTFfaU1EcTZcV1E0Lm4naGFCOm1KViRUITRTV0kkODUzPz9GOUFsJE9xJCVwbV9vcGRGaiVEc00mRVFzKT5OYlFcS1A/Vy1WMFlYMGRZSitsa1xbOUUoVGBkI2ZpaD5nRmM+SkVIaCs2bi5eJDUrQilJUnIuKkhYJWE1ZldzRmZ0TUZvImIlRzYoT1duZG0qS28tLzEmVmdWLj1tMG51VFVLSDtbUEReMU4rSzhJXyNfSmRHNC5wcG5wRyVuXCZiJSF0MjpPQEYiWSkwVF9iXys8Y2AwazpYK0E3a2FgRFRARSIpXnJVQW9vY0VYV0wvTyI4VVBdQGdgWVNQJkRpc0VBT3BFI2w0L0JxJDdgQHIuXkA+TiZoXSZAMWY9XCNvaSo7MjlVY1tqPmRWdFlgZUU2WnAtXHReWUItNzRYXFktLicyWGkuWlJZOGstMS4nLyVBVG00NCNTZlNaYydQMGNWT20yTFNXJTlWISQmczZUcDlSUk9FPzVSY0dBVjQ7RFpzKVg6UzRVZERkRm4qRVlHRl1CcC0sYmZGVz1ERihgQXVzLVVbLzorXXI4Lm1bJzdpImgnQzBrI1NqNSEnPDYrYlxBV2M3KGNVNCwtVzAiYHVyLzUiRC1WUlRbKCtlRy9AMF1JUUFzcDo5Oy4sVTM7KTJFb1A8QC5vVUlVMWQ7clpfJUAlRy4lVjY5UDtPXUYnckwuOkhGJiUxTTdNaUVNOjlrZ2ZEcWU2MXItIzQ5aU05LEZqUEVtNk9oNVRjcyhqRDpQSWdmTW8kSjAvS1kzPGNmJ2tZP0BYOC5BT21RWmspNUVzUE88KD5DMyo+L243JDZyMHVqbllJWys4VCkxOzQscydMMCM4Lz5hXyZcbjlaQT1wJicnISg6IjttREBXY11NTiVESm87ckswX2QxPitTOTFUWkU6RWZNa10tUj4iQjk0YEBDbiRlbiZvX3U7OT1jQWA9Q2whQk9uLW05dTs5JSQ8QUVTWEZRL1hjRF1FZWxiK0AmUnFeT1NsSTNAKygiRXNVJzsjMzZjUEZzcz45Y0QyJypDc2U5KC1WJnFuc205a1BVJ2hSRmcqYlNtX2xXTHNXU1lqU2thdFtZdEdxX0RaaS1UIjtZOFA9NEo0LERqJlBJMDxpXnMscmpvQ3NfVmQ9TExvMCNpZ0I7Xm9SQDdAVktJUlZlRXRVU2YlYjQhXj9zLT1Ufj5lbmRzdHJlYW0KZW5kb2JqCjE1IDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDg0MQo+PgpzdHJlYW0KR2F1SEhnTVliIiUiNkgnRSI8JlYvbGEzI1Azb2E4UC0vJFxkKzBpUCJxN042ZlA1ZnVsaV1iLklmL0RGUyM1RylUaWQ4bFRkXUgkNl0sRD5uUjlbXFFpUzAzRSVrZTszITlVc0pkO1c3P2xGdVFORUVZZ0VUL0NsXy5BalU4aGlHXz86KExPRTwzdEguSCsvLkFOXC0qUW4mLzIrc2RITTgjJW9GZkdpM2IsXTtqREJuT1I7MFtWJVgkY0hlZDQyVjluJUttWihpNHJHZl1GSFtxUUtUPEs2NjJLXGk9Y0AnJkZAcWUwQ2RfT05HO1cvZF0jR3JVcyNWKEpMSS1HP1l1Sms3OlplSV5wIWJeVT0xNzFvZFpCRkZfRkpqUkwsSnVPajJubTlaJiYtMSlqOWBLNiVoWUk4Y1EqY288U15dQDxvOSxHZCw2UWczK3EtbzpFMEA3TC1xLysqYE5VdU50cGx1MkZVSTxOOFguXW9aa2JhZGtZZlAwaF1DYDs/J0lZOFJPZ0lbLy44W3A7JDU/NnBLLixyYWxwIVRdZCojRCZPcUQ2Rm88TkFKbylDUUAvKWQ4ZkAyJGYrXz1kYi9fOFFyM2ojb29MM2k3LGJpVjoyLFFGJ1VFQyRFRlEmOWhoXjVmNHVOLnMvSyo5JG5rdF9pWT5kLG5VIT5BTjRJVDowWURcI15UMC5hL19wKUtSbHRtSD10Kl5PSzAsVkxNWEo9RWdoZywmUF84YnJVN3IzIzlyTkBnSTBxXDNWNjspaWMjcV9rP2JYVV9GOiUlZ04nTVo/MFtIck9dPk1zQUoqanBmRXEiaF8hVC5DP0YzZixkcyZzTysnMk1OMilkW2ouTDsxTDQ6NEkhNGReJEhrU2pQVkEwR2lQMiJRTS9IWDpnb1QuT2Q1O19JNj9zNUk4QEEzK3NBLC5kX2w2WC8nJW1Lam9nV1ZKU3FFbENlJFxPJDE7czxSVURDXlY7OHFSa1MmKnFGUiZuaGFuWXA1JmdiaFNacVBlaWpGYVNndDZfWjoxODwnU08wJmY0JE9zWycxTGBjUSxcKFcoIT1OS2VuK0BQLShVSl1ZbksrQyxIRCY4UylIRnAwX3U0cSRDTEd+PmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDE2CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAowMDAwMDAwMTEyIDAwMDAwIG4gCjAwMDAwMDAyMTkgMDAwMDAgbiAKMDAwMDAwMDMzMSAwMDAwMCBuIAowMDAwMDAwNDE0IDAwMDAwIG4gCjAwMDAwMDA2NTUgMDAwMDAgbiAKMDAwMDAwMDg5NiAwMDAwMCBuIAowMDAwMDAxMTM3IDAwMDAwIG4gCjAwMDAwMDEzNzggMDAwMDAgbiAKMDAwMDAwMTQ0NyAwMDAwMCBuIAowMDAwMDAxNzI4IDAwMDAwIG4gCjAwMDAwMDE4MDYgMDAwMDAgbiAKMDAwMDAwNDEyNSAwMDAwMCBuIAowMDAwMDA1MjUxIDAwMDAwIG4gCjAwMDAwMDczMjcgMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8MjA5MTYxMWE4YTdhYmE1YjBiMDMwN2E0Nzc5MTJiYmE+PDIwOTE2MTFhOGE3YWJhNWIwYjAzMDdhNDc3OTEyYmJhPl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyAxMCAwIFIKL1Jvb3QgOSAwIFIKL1NpemUgMTYKPj4Kc3RhcnR4cmVmCjgyNTkKJSVFT0YK";
+      const byteChars = atob(b64);
+      const byteNums = new Array(byteChars.length);
+      for (let i = 0; i < byteChars.length; i++) byteNums[i] = byteChars.charCodeAt(i);
+      const byteArr = new Uint8Array(byteNums);
+      const blob = new Blob([byteArr], {type: "application/pdf"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "HarshMishra_Free_Guide.pdf";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+    </script>
+  </div>
+</section>
+ 
+<!-- MAP SECTION -->
+<section class="map-section" id="contact">
+  <div class="section-header">
+    <div class="tag">✦ Location</div>
+    <h2>Hamari Location</h2>
+    <p>Delhi, India — Desh ki Dil Se!</p>
+  </div>
+  <div class="map-wrap">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d224345.83923192776!2d77.06889754725782!3d28.52758200617607!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd5b347eb62d%3A0x52c2b7494e204dce!2sNew%20Delhi%2C%20Delhi!5e0!3m2!1sen!2sin!4v1711027800000!5m2!1sen!2sin"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+  <div style="max-width: 900px; margin: 32px auto 0; display: flex; gap: 24px; flex-wrap: wrap; justify-content: center;">
+    <div class="tool-card" style="flex: 1; min-width: 220px; max-width: 300px;">
+      <div class="icon">📧</div>
+      <h3>Email Karo</h3>
+      <p style="word-break: break-all;">sriyanshmishra9461@gmail.com</p>
+    </div>
+    <div class="tool-card" style="flex: 1; min-width: 220px; max-width: 300px;">
+      <div class="icon">📞</div>
+      <h3>Call Karo</h3>
+      <p>+91 9210653979</p>
+    </div>
+    <div class="tool-card" style="flex: 1; min-width: 220px; max-width: 300px;">
+      <div class="icon">📸</div>
+      <h3>Instagram</h3>
+      <p>@harsh_mishra127</p>
+    </div>
+  </div>
+</section>
+ 
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Harsh<span>Hub</span></div>
+  <div class="social-links">
+    <a href="https://www.instagram.com/harsh_mishra127" target="_blank">📸 Instagram</a>
+    <a href="mailto:sriyanshmishra9461@gmail.com">📧 Email</a>
+    <a href="tel:+919210653979">📞 Call</a>
+  </div>
+  <p>© 2025 Harsh Mishra | Sabhi resources free hain — share karo dosto ke saath! ❤️</p>
+  <p style="margin-top: 8px;">Made with 💜 for the Indian Digital Community</p>
+</footer>
+ 
+</body>
+</html>
